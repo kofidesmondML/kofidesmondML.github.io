@@ -44,6 +44,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - LICENSE
+  - MAINTENANCE.md
   - README.md
   - vendor
 

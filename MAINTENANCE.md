@@ -58,8 +58,8 @@ details, a phone number, a home address, or personal identifiers.
 ## Template limits
 
 `scripts/build-static.mjs` renders a small subset of Liquid for local checks. Use
-only single-level `{% for %}` loops and `{% if %}` without `{% else %}`; nested
-loops or `else` branches will build on GitHub Pages but break the local check.
+only single-level Liquid `for` loops and `if` blocks without an `else` branch;
+nested loops or `else` branches build on GitHub Pages but break the local check.
 
 ## Build and validate
 
