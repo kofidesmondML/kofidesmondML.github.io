@@ -4,20 +4,17 @@
 - label: Research
   url: /research/
 
+- label: Outputs
+  url: /outputs/
+
 - label: Projects
   url: /projects/
 
-- label: Outputs
-  url: /outputs/
+- label: Teaching & service
+  url: /teaching-service/
 
 - label: Notes
   url: /notes/
 
 - label: CV
-  url: /assets/files/desmond_boateng_CV.pdf
-
-- label: Software
-  url: https://github.com/kofidesmondML
-
-- label: Scholar
-  url: https://scholar.google.com/citations?hl=en&user=DoFAsxYAAAAJ
+  url: /cv/

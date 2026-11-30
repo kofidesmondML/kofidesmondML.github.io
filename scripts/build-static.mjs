@@ -104,7 +104,7 @@ function parseFrontMatter(source) {
 
 const site = parseConfig(fs.readFileSync(path.join(root, '_config.yml'), 'utf8'));
 site.data = {};
-for (const name of ['navigation', 'projects', 'outputs', 'notes']) {
+for (const name of ['navigation', 'projects', 'outputs', 'notes', 'news']) {
   site.data[name] = parseList(fs.readFileSync(path.join(root, '_data', `${name}.yml`), 'utf8'));
 }
 
@@ -146,7 +146,12 @@ function filteredValue(expression, context) {
       const text = String(value ?? '');
       value = text.startsWith('http') ? text : `${site.url}${site.baseurl || ''}${text.startsWith('/') ? text : `/${text}`}`;
     }
-    if (name === 'date') value = new Date().getUTCFullYear().toString();
+    if (name === 'date') {
+      const now = new Date();
+      value = String(argument).includes('%B')
+        ? now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Boise' })
+        : now.getUTCFullYear().toString();
+    }
   }
 
   return value ?? '';

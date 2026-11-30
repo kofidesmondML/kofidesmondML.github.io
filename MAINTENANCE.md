@@ -7,7 +7,9 @@ authoritative source for education, experience, publications, and dates.
 
 | Information | Source file |
 | --- | --- |
-| Homepage positioning and featured research | `index.html` |
+| Homepage welcome text and Explore tiles | `index.html` |
+| Homepage News (dated, newest first) | `_data/news.yml` |
+| Teaching, leadership, mentoring, industry | `_pages/teaching-service.html` |
 | AKED, TreeAKED, and polyharmonic-spline descriptions | `_pages/research.html` |
 | Public software projects | `_data/projects.yml` |
 | Posters, talks, and manuscripts | `_data/outputs.yml` |
@@ -16,7 +18,8 @@ authoritative source for education, experience, publications, and dates.
 | Research Note entries | `_data/notes.yml` and the matching page in `_pages/` |
 | Navigation | `_data/navigation.yml` |
 | Public CV | `assets/files/desmond_boateng_CV.pdf` |
-| Contact and social profiles | `_config.yml` |
+| Contact and social profiles (top bar links) | `_config.yml` |
+| Colours, light/dark theme | `assets/css/main.css` (custom properties at the top) |
 
 Keep active research descriptions high-level until the manuscript or code is
 ready for release. Do not publish private repositories, unpublished technical
@@ -51,6 +54,12 @@ details, a phone number, a home address, or personal identifiers.
 - Refresh the portrait only if a clearly stronger professional photo exists.
 - Reassess the homepage positioning for the next career goal.
 - Archive outdated accomplishments rather than allowing the homepage to grow.
+
+## Template limits
+
+`scripts/build-static.mjs` renders a small subset of Liquid for local checks. Use
+only single-level `{% for %}` loops and `{% if %}` without `{% else %}`; nested
+loops or `else` branches will build on GitHub Pages but break the local check.
 
 ## Build and validate
 

@@ -1,14 +1,14 @@
 ---
 title: "Research Outputs | Desmond Kofi Boateng"
-description: "Research outputs, posters, talks, manuscripts in preparation, and selected professional activities."
+description: "Posters, talks, and selected research programs by Desmond Kofi Boateng."
 permalink: /outputs/
 ---
 
-<h2>Research outputs</h2>
+<h1>Research outputs</h1>
 
 <p>
-  Posters, talks, manuscripts in preparation, and selected research activities. Published work will
-  also be indexed through my <a href="{{ site.author.scholar }}">Google Scholar profile</a>.
+  Posters and talks, newest first. Published work will also be indexed on my
+  <a href="{{ site.author.scholar }}">Google Scholar profile</a>.
 </p>
 
 {% for output in site.data.outputs %}
@@ -16,15 +16,15 @@ permalink: /outputs/
     <h3>{{ output.title }}</h3>
     <p class="meta">{{ output.year }} · {{ output.status }}</p>
     {% if output.authors %}<p>{{ output.authors }}</p>{% endif %}
-    <p>
-      {{ output.venue }}{% if output.location %}, {{ output.location }}{% endif %}{% if output.date %}<br>{{ output.date }}{% endif %}
-    </p>
+    <p>{{ output.venue }}{% if output.location %}, {{ output.location }}{% endif %}{% if output.date %}. {{ output.date }}{% endif %}</p>
+    {% if output.context %}<p>{{ output.context }}</p>{% endif %}
+    {% if output.file %}<p><a href="{{ output.file | relative_url }}">Poster (PDF)</a></p>{% endif %}
   </div>
 {% endfor %}
 
 <h2>Selected programs</h2>
 
 <ul>
-  <li><strong>Kernel Approximation and Gaussian Processes</strong>, Banff International Research Station, September 2026.</li>
-  <li><strong>URSSI Summer School</strong>, Northeastern University, Boston, June 2026.</li>
+  <li><strong>Kernel Approximation and Gaussian Processes: Integrating and Expanding Perspectives</strong>, Banff International Research Station, September 13–18, 2026. Participant.</li>
+  <li><strong>US Research Software Sustainability Institute (URSSI) Summer School</strong>, Northeastern University, June 2026. Participant and $1,300 travel-grant recipient.</li>
 </ul>

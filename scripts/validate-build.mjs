@@ -35,6 +35,18 @@ for (const file of htmlFiles) {
   if (!/<link rel="canonical" href="https:\/\/kofidesmondml\.github\.io\/[^"]*">/.test(html)) fail(file, 'missing canonical URL');
   if (!/<meta property="og:image" content="https:\/\/kofidesmondml\.github\.io\/assets\/images\/og-card\.png">/.test(html)) fail(file, 'missing social preview metadata');
 
+  for (const [pattern, reason] of [
+    [/Cross-Grid Generalization for Some Operator/i, 'mentions the withdrawn cross-grid poster'],
+    [/Accepted poster/i, 'uses stale "Accepted poster" wording'],
+    [/Manuscript in preparation/i, 'lists a manuscript in preparation as an output'],
+    [/\bupcoming\b/i, 'uses "upcoming" wording that goes stale'],
+    [/passionate|cutting-edge|leverag|innovative|seamless/i, 'contains filler wording']
+  ]) {
+    if (pattern.test(html)) fail(file, reason);
+  }
+  if (!/<button[^>]*data-theme-toggle/.test(html)) fail(file, 'missing theme toggle button');
+  if (!/<header class="topbar"/.test(html)) fail(file, 'missing top bar');
+
   const h1Count = (html.match(/<h1(?:\s|>)/g) || []).length;
   if (h1Count !== 1) fail(file, `expected one h1, found ${h1Count}`);
 
@@ -73,6 +85,18 @@ for (const required of [
   'sitemap.xml'
 ]) {
   if (!fs.existsSync(path.join(destination, required))) fail(destination, `missing required artifact ${required}`);
+}
+
+const teachingPage = path.join(destination, 'teaching-service', 'index.html');
+if (!fs.existsSync(teachingPage)) fail(destination, 'missing /teaching-service/ page');
+
+const homePage = path.join(destination, 'index.html');
+if (fs.existsSync(homePage)) {
+  const home = fs.readFileSync(homePage, 'utf8');
+  const tiles = (home.match(/class="tile"/g) || []).length;
+  if (tiles !== 6) fail(homePage, `expected 6 explore tiles, found ${tiles}`);
+  const dated = (home.match(/<time datetime="/g) || []).length;
+  if (dated < 5) fail(homePage, `expected at least 5 dated news items, found ${dated}`);
 }
 
 if (failures.length) {

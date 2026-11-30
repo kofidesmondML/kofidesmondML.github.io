@@ -1,22 +1,17 @@
-<header class="site-profile">
-  <h1><a href="{{ '/' | relative_url }}">{{ site.author.name }}</a></h1>
-
-  <nav class="profile-navigation" aria-label="Primary navigation">
-    {% for item in site.data.navigation %}
-      <a class="nav-button" href="{{ item.url | relative_url }}">{{ item.label }}</a>
-    {% endfor %}
-  </nav>
-
-  <div class="portrait-frame">
-    <img src="{{ '/assets/images/desmond-kofi-boateng.jpg' | relative_url }}" alt="Desmond Kofi Boateng">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-name" href="{{ '/' | relative_url }}">Desmond Kofi Boateng</a>
+    <nav class="topbar-nav" aria-label="Primary navigation">
+      {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+    </nav>
+    <div class="topbar-links">
+      <a href="mailto:{{ site.author.email }}" aria-label="Email">Email</a>
+      <a href="{{ site.author.github }}" aria-label="GitHub profile">GitHub</a>
+      <a href="{{ site.author.scholar }}" aria-label="Google Scholar profile">Scholar</a>
+      <a href="{{ site.author.linkedin }}" aria-label="LinkedIn profile">LinkedIn</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
-
-  <p class="profile-details">
-    PhD Student<br>
-    <a href="https://www.boisestate.edu/computing/">School of Computing</a><br>
-    <a href="https://www.boisestate.edu/computing/phd-computing/">Computing PhD Program</a><br>
-    <a href="https://www.boisestate.edu/">Boise State University</a><br>
-    Boise, Idaho, USA<br>
-    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-  </p>
 </header>

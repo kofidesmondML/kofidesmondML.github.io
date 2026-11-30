@@ -4,59 +4,42 @@ description: "Desmond Kofi Boateng is a PhD student at Boise State University wo
 permalink: /
 ---
 
-<h2>About me</h2>
+<h1>Desmond Kofi Boateng</h1>
 
-<p class="intro">
-  I am a PhD student in Computing with a Data Science emphasis at
-  <a href="https://www.boisestate.edu/">Boise State University</a>, where I work with
-  <a href="https://gradywright.github.io/">Professor Grady B. Wright</a>. My research lies at the
-  intersection of computational mathematics, kernel approximation, scientific machine learning,
-  and numerical methods for partial differential equations.
-</p>
+<div class="welcome">
+  <img src="{{ '/assets/images/desmond-kofi-boateng.jpg' | relative_url }}" alt="Portrait of Desmond Kofi Boateng" width="960" height="1280">
 
-<p>
-  Before Boise State, I earned an MSc in Mathematical Sciences from the
-  <a href="https://aims.ac.rw/">African Institute for Mathematical Sciences Rwanda</a> and a BA in
-  Mathematics with Economics from the <a href="https://www.ug.edu.gh/">University of Ghana</a>.
-  I have also worked in machine learning and research software, with experience spanning numerical
-  linear algebra, GPU computing, data analysis, natural language processing, and computer vision.
-</p>
+  <p>Welcome to my website!</p>
 
-<h2>Research</h2>
+  <p>
+    I'm a PhD student in Computing with a Data Science emphasis at
+    <a href="https://www.boisestate.edu/">Boise State University</a>, working with
+    <a href="https://gradywright.github.io/">Grady B. Wright</a> on kernel and neural-operator methods
+    for learning solution operators of partial differential equations. Before Boise State I earned an
+    MSc in Mathematical Sciences at <a href="https://aims.ac.rw/">AIMS Rwanda</a> (2024) and a BA in
+    Mathematics with Economics at the <a href="https://www.ug.edu.gh/">University of Ghana</a> (2021).
+  </p>
 
-<p>
-  My work focuses on developing and evaluating computational methods for learning solution operators
-  arising from PDEs. I am especially interested in how classical approximation theory can inform the
-  design of accurate, interpretable, and discretization-flexible learning methods. My interests include
-</p>
+  <p>
+    I also serve as President of the International Student Association at Boise State and manage
+    programs at MeetMentors.
+  </p>
+</div>
 
-<ul class="compact-list">
-  <li>kernel approximation and radial basis functions,</li>
-  <li>operator learning and neural operators,</li>
-  <li>scientific machine learning for PDEs,</li>
-  <li>polyharmonic splines and structured kernel bases,</li>
-  <li>multiscale and structure-preserving approximation, and</li>
-  <li>uncertainty quantification for scientific models.</li>
+<h2>News</h2>
+
+<ul class="news">
+  {% for item in site.data.news %}<li><time datetime="{{ item.date }}">{{ item.label }}</time><span>{{ item.text }}</span></li>
+  {% endfor %}
 </ul>
 
-<p>
-  Current projects study adaptive kernel expansions, cross-grid generalization, and kernel-based
-  correction of learned operators. See the <a href="{{ '/research/' | relative_url }}">Research</a>
-  page for additional details.
-</p>
+<h2>Explore</h2>
 
-<h2>Selected output</h2>
-
-<p>
-  <strong>Cross-Grid Generalization for Some Operator Learning Frameworks.</strong><br>
-  Desmond Kofi Boateng and Grady B. Wright.<br>
-  Accepted poster, SIAM Conference on Mathematics of Data Science, 2026.
-</p>
-
-<h2>Research notes</h2>
-
-<p>
-  I use <a href="{{ '/notes/' | relative_url }}">Research Notes</a> to write informally about
-  ideas, terminology, papers, and computational experiments that I am currently exploring.
-  These entries are working notes rather than formal publications.
-</p>
+<div class="hub">
+  <a class="tile" href="{{ '/research/' | relative_url }}"><strong>Research</strong><span>Kernel methods, operator learning, PDEs</span></a>
+  <a class="tile" href="{{ '/outputs/' | relative_url }}"><strong>Outputs</strong><span>Posters and talks</span></a>
+  <a class="tile" href="{{ '/projects/' | relative_url }}"><strong>Projects &amp; skills</strong><span>Code on GitHub</span></a>
+  <a class="tile" href="{{ '/notes/' | relative_url }}"><strong>Research notes</strong><span>Working notes</span></a>
+  <a class="tile" href="{{ '/teaching-service/' | relative_url }}"><strong>Teaching &amp; service</strong><span>Teaching, leadership, mentoring</span></a>
+  <a class="tile" href="{{ '/contact/' | relative_url }}"><strong>Get in touch</strong><span>Email and profiles</span></a>
+</div>

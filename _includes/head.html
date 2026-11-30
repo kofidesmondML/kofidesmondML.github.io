@@ -6,7 +6,8 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0033a0">
+  <meta name="theme-color" content="#e7b77a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#3a2e20" media="(prefers-color-scheme: dark)">
   <title>{{ page_title | escape }}</title>
   <meta name="description" content="{{ page_description | strip_html | strip_newlines | escape }}">
   <link rel="canonical" href="{{ canonical_url }}">
@@ -24,6 +25,14 @@
   <meta name="twitter:description" content="{{ page_description | strip_html | strip_newlines | escape }}">
   <meta name="twitter:image" content="{{ social_image }}">
 
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (error) {}
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light'));
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
   <script type="application/ld+json">

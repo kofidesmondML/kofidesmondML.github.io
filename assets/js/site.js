@@ -1,28 +1,21 @@
-const toggle = document.querySelector('[data-nav-toggle]');
-const navigation = document.querySelector('[data-navigation]');
+const root = document.documentElement;
+const toggle = document.querySelector('[data-theme-toggle]');
 
-if (toggle && navigation) {
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  if (toggle) {
+    const dark = theme === 'dark';
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+}
+
+if (toggle) {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   toggle.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    navigation.classList.toggle('is-open', !expanded);
-    document.body.classList.toggle('nav-open', !expanded);
-  });
-
-  navigation.addEventListener('click', (event) => {
-    if (event.target.closest('a')) {
-      toggle.setAttribute('aria-expanded', 'false');
-      navigation.classList.remove('is-open');
-      document.body.classList.remove('nav-open');
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 820) {
-      toggle.setAttribute('aria-expanded', 'false');
-      navigation.classList.remove('is-open');
-      document.body.classList.remove('nav-open');
-    }
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (error) { /* storage unavailable */ }
   });
 }
 

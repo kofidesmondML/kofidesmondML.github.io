@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website options — A, B, C</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #e9e9ec; color: #222; }
+  .switch { position: sticky; top: 0; z-index: 10; display: flex; gap: 8px; align-items: center;
+    padding: 10px 16px; background: #fff; border-bottom: 1px solid #ccc; flex-wrap: wrap; }
+  .switch button { font: inherit; padding: 6px 14px; border: 1px solid #999; border-radius: 6px; background: #f5f5f5; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+  .switch small { color: #666; margin-left: auto; }
+  .opt { display: none; } .opt.on { display: block; }
+  .ph { background: #fffbe6; border: 1px dashed #c9a400; color: #7a6200; padding: 0 4px; border-radius: 3px; font-size: .9em; }
+  img.photo { object-fit: cover; }
+
+  /* ---------- Option A: profile card + tabs (DeLong) ---------- */
+  #A { background: #1f2126; color: #d6d6d6; min-height: 100vh; padding: 40px 16px; font-family: "Poppins", system-ui, sans-serif; }
+  #A .card { max-width: 860px; margin: 0 auto 20px; background: #2b2d33; border: 1px solid #3a3c42; border-radius: 18px; padding: 24px; }
+  #A .profile { display: flex; gap: 20px; align-items: center; position: relative; }
+  #A .profile img { width: 96px; height: 96px; border-radius: 18px; }
+  #A .profile h1 { margin: 0; font-size: 1.6rem; color: #fff; }
+  #A .badge { display: inline-block; margin-top: 8px; background: #383a41; padding: 6px 12px; border-radius: 8px; font-size: .8rem; }
+  #A .contacts { position: absolute; top: -24px; right: -24px; background: #383a41; color: #f2c14e; font-size: .75rem; padding: 8px 14px; border-radius: 0 18px 0 12px; }
+  #A nav { display: flex; gap: 4px; justify-content: flex-end; margin: -24px -24px 16px auto; background: #383a41; width: fit-content; padding: 10px 18px; border-radius: 0 18px 0 18px; }
+  #A nav a { color: #bbb; text-decoration: none; padding: 4px 10px; font-size: .85rem; }
+  #A nav a.cur { color: #f2c14e; }
+  #A h2 { color: #fff; margin: 4px 0 4px; } #A h2::after { content: ""; display: block; width: 36px; height: 4px; background: #f2c14e; border-radius: 3px; margin-top: 10px; }
+  #A h3 { color: #fff; margin-top: 28px; }
+  #A a { color: #f2c14e; }
+  #A ul.news { padding-left: 18px; } #A ul.news li { margin-bottom: 8px; } #A .date { color: #f2c14e; font-size: .8rem; margin-right: 6px; }
+  #A .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  #A .item { background: #232529; border: 1px solid #3a3c42; border-radius: 14px; padding: 16px; font-size: .9rem; }
+  #A .item b { display: block; color: #fff; margin-bottom: 6px; }
+  #A .icon { width: 40px; height: 40px; border-radius: 10px; background: #383a41; display: grid; place-items: center; color: #f2c14e; margin-bottom: 10px; font-weight: 700; }
+
+  /* ---------- Option B: welcome + explore hub (Baldoni) ---------- */
+  #B { background: #faf3ec; color: #2e2a26; min-height: 100vh; font-family: "Roboto Mono", ui-monospace, Menlo, monospace; }
+  #B header { background: #e7b77a; padding: 12px 24px; display: flex; gap: 22px; align-items: center; font-size: .9rem; flex-wrap: wrap; }
+  #B header b { margin-right: 10px; } #B header span.icons { margin-left: auto; letter-spacing: 8px; }
+  #B main { max-width: 760px; margin: 0 auto; padding: 36px 20px 60px; }
+  #B h1 { font-size: 1.7rem; } #B h2 { margin-top: 44px; }
+  #B .welcome { overflow: hidden; line-height: 1.7; text-align: justify; font-family: Georgia, serif; }
+  #B .welcome img { float: left; width: 210px; height: 260px; margin: 0 22px 10px 0; }
+  #B .hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  #B .tile { background: #fff; border: 2px solid #2e2a26; border-radius: 4px; padding: 18px 14px; box-shadow: 4px 4px 0 #e7b77a; font-size: .9rem; }
+  #B .tile b { display: block; margin-bottom: 6px; }
+  #B a { color: #a2531d; }
+  @media (max-width: 640px) { #B .hub { grid-template-columns: 1fr 1fr; } #B .welcome img { width: 120px; height: 150px; } }
+
+  /* ---------- Option C: statement + story (Mindlin) ---------- */
+  #C { background: #000; color: #eee; min-height: 100vh; font-family: "Cormorant Garamond", Georgia, serif; }
+  #C .top { display: flex; gap: 18px; padding: 16px 28px; font-family: system-ui, sans-serif; font-size: .8rem; }
+  #C .hero { text-align: center; padding: 90px 20px 110px; }
+  #C .hero h1 { font-weight: 400; font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: .06em; margin: 0; }
+  #C .hero hr { width: min(520px, 80%); border: 0; border-top: 1px solid #888; margin: 14px auto; }
+  #C .hero p { letter-spacing: .12em; font-size: 1.15rem; margin: 0; }
+  #C section { max-width: 720px; margin: 0 auto; padding: 36px 24px; border-top: 1px solid #222; font-size: 1.2rem; line-height: 1.6; }
+  #C h2 { font-weight: 400; letter-spacing: .14em; font-size: 1.05rem; color: #aaa; }
+  #C .path { display: flex; justify-content: space-between; gap: 10px; text-align: center; font-size: 1rem; }
+  #C .path div { flex: 1; border: 1px solid #333; padding: 14px 8px; }
+  #C a { color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <strong>Preview:</strong>
+  <button data-o="A" aria-pressed="true">A · Profile card + tabs</button>
+  <button data-o="B" aria-pressed="false">B · Welcome + explore hub</button>
+  <button data-o="C" aria-pressed="false">C · Statement + story</button>
+  <small>All facts are from your CV. <span class="ph">Yellow boxes</span> need your input.</small>
+</div>
+
+<!-- ================= OPTION A ================= -->
+<div id="A" class="opt on">
+  <div class="card profile">
+    <img class="photo" src="../../assets/images/desmond-kofi-boateng.jpg" alt="Desmond Kofi Boateng">
+    <div>
+      <h1>Desmond Kofi Boateng</h1>
+      <span class="badge">PhD student, Computing (Data Science)<br>Boise State University</span>
+    </div>
+    <span class="contacts">Show contacts ▾</span>
+  </div>
+
+  <div class="card">
+    <nav><a class="cur" href="#">About</a><a href="#">Research</a><a href="#">Outputs</a><a href="#">CV</a><a href="#">Notes</a></nav>
+    <h2>About me</h2>
+    <p>I'm a PhD student in Computing with a Data Science emphasis at Boise State University, advised by
+      <a href="https://gradywright.github.io/">Grady B. Wright</a>. I work on kernel and neural-operator methods for
+      learning solution operators of partial differential equations.</p>
+    <p>Before Boise State I earned an MSc in Mathematical Sciences at AIMS Rwanda (2024) and a BA in Mathematics with
+      Economics at the University of Ghana (2021).</p>
+
+    <h3>News</h3>
+    <ul class="news">
+      <li><span class="date">Nov 2026</span>Poster at SIAM Conference on Mathematics of Data Science, Salt Lake City: “Cross-Grid Generalization for Some Operator Learning Frameworks.” <span class="ph">presented? link poster</span></li>
+      <li><span class="date">Sep 2026</span>Selected participant, Kernel Approximation and Gaussian Processes workshop, Banff International Research Station. <span class="ph">attended?</span></li>
+      <li><span class="date">Jun 2026</span>URSSI Summer School, Northeastern University ($1,300 travel grant).</li>
+      <li><span class="date">Dec 2025</span>Poster at CBMS-AMML, University of Houston: “Polyharmonic Splines for Operator Learning” ($900 travel grant).</li>
+    </ul>
+
+    <h3>In a nutshell: what I'm working on</h3>
+    <div class="grid">
+      <div class="item"><div class="icon">∑</div><b>Polyharmonic splines for operator learning</b>Shape-parameter-free kernels for reconstructing functions and learning operators. <span class="ph">figure</span></div>
+      <div class="item"><div class="icon">⇄</div><b>Cross-grid generalization</b>How learned operators behave when the evaluation grid differs from the training grid. <span class="ph">figure</span></div>
+      <div class="item"><div class="icon">◎</div><b>Adaptive Kernel Expansion DeepONets</b>Learned kernel representations inside DeepONet architectures. Ongoing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= OPTION B ================= -->
+<div id="B" class="opt">
+  <header><b>Desmond Kofi Boateng</b><span>About</span><span>Research</span><span>Outputs</span><span>Notes</span><span>CV</span><span class="icons">✉ ⌥ ◉</span></header>
+  <main>
+    <h1>Desmond Kofi Boateng</h1>
+    <div class="welcome">
+      <img class="photo" src="../../assets/images/desmond-kofi-boateng.jpg" alt="Desmond Kofi Boateng">
+      <p>Welcome to my website!</p>
+      <p>I'm a PhD student in Computing at Boise State University, working with Grady B. Wright on kernel
+        methods and operator learning for partial differential equations. I came to Boise from AIMS Rwanda,
+        where I wrote my MSc thesis on SVD-based image and video compression in Julia, and before that the
+        University of Ghana.</p>
+      <p>Outside research I <span class="ph">your words: e.g. ISA, ASBSU, MeetMentors</span>.</p>
+    </div>
+    <h2>Explore</h2>
+    <div class="hub">
+      <div class="tile"><b>Research</b>Kernels, operator learning, PDEs</div>
+      <div class="tile"><b>Outputs</b>Posters, talks, preprints</div>
+      <div class="tile"><b>Software</b>Code on GitHub</div>
+      <div class="tile"><b>Research notes</b>Working notes</div>
+      <div class="tile"><b>Teaching &amp; service</b>TA, ISA, ASBSU, MeetMentors</div>
+      <div class="tile"><b>Get in touch</b>Email, ORCID, Scholar</div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= OPTION C ================= -->
+<div id="C" class="opt">
+  <div class="top"><span>About</span><span>Research</span><span>Outputs</span><span>Service</span><span>CV</span></div>
+  <div class="hero">
+    <h1>DESMOND KOFI BOATENG</h1>
+    <hr>
+    <p><span class="ph">THREE WORDS — YOURS</span></p>
+  </div>
+  <section>
+    <h2>PATH</h2>
+    <div class="path">
+      <div>University of Ghana<br><small>BA, 2021</small></div>
+      <div>AIMS Rwanda<br><small>MSc, 2024</small></div>
+      <div>Boise State<br><small>PhD, exp. 2028</small></div>
+    </div>
+  </section>
+  <section>
+    <h2>RESEARCH</h2>
+    <p>I develop kernel-based and neural-operator methods for learning solution operators of PDEs, and test
+      them on benchmarks from advection and Burgers’ equation to Darcy flow and Navier–Stokes.</p>
+  </section>
+  <section>
+    <h2>OUTPUTS</h2>
+    <p>Posters at SIAM MDS (2026), CBMS-AMML (2025) and SIAM PNW (2025); talk at AIMS Ghana (2023). Each one with
+      a figure. <span class="ph">figures</span></p>
+  </section>
+  <section>
+    <h2>SERVICE</h2>
+    <p>International Student Association president and ASBSU Graduate College senator at Boise State (2025–2026);
+      programs manager at MeetMentors since 2021. <span class="ph">include?</span></p>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll('.switch button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o.id === b.dataset.o));
+    window.scrollTo(0, 0);
+  });
+</script>
+</body>
+</html>
