@@ -14,7 +14,7 @@ permalink: /outputs/
 {% for output in site.data.outputs %}
   <div class="output-item">
     <h3>{{ output.title }}</h3>
-    <p class="meta">{{ output.year }} · {{ output.status }}</p>
+    <p class="meta">{{ output.status }}, {{ output.year }}</p>
     {% if output.authors %}<p>{{ output.authors }}</p>{% endif %}
     <p>{{ output.venue }}{% if output.location %}, {{ output.location }}{% endif %}{% if output.date %}. {{ output.date }}{% endif %}</p>
     {% if output.context %}<p>{{ output.context }}</p>{% endif %}

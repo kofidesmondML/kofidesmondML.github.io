@@ -2,7 +2,7 @@
   <div class="topbar-inner">
     <a class="topbar-name" href="{{ '/' | relative_url }}">Desmond Kofi Boateng</a>
     <nav class="topbar-nav" aria-label="Primary navigation">
-      {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+      {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
     </nav>
     <div class="topbar-links">
       <a href="mailto:{{ site.author.email }}" aria-label="Email">Email</a>

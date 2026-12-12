@@ -3,7 +3,7 @@
   description: >-
     Experiments with singular-value-decomposition methods for compressing images,
     connected to MSc research on image and video compression with Julia.
-  tools: Julia · Linear algebra · SVD
+  tools: Julia, linear algebra, SVD
   url: https://github.com/kofidesmondML/imagecompression-svd
 
 - name: Ghana Forest Change Detection
@@ -11,7 +11,7 @@
   description: >-
     A data-driven exploration of forest-cover change in Ghana, translating
     geospatial observations into an interpretable environmental analysis.
-  tools: Python · Geospatial data · Visualization
+  tools: Python, geospatial data, visualization
   url: https://github.com/kofidesmondML/Ghana-Forest-Cover-
 
 - name: Housing Availability Checker
@@ -19,7 +19,7 @@
   description: >-
     A practical data-collection workflow for monitoring housing listings and
     turning scattered web information into structured, searchable results.
-  tools: Python · Data pipelines · Automation
+  tools: Python, data pipelines, automation
   url: https://github.com/kofidesmondML/housing_scraper
 
 - name: Fake News Detection
@@ -27,7 +27,7 @@
   description: >-
     A text-classification project that studies how machine-learning models can
     distinguish unreliable news content from credible reporting.
-  tools: Python · NLP · Classification
+  tools: Python, NLP, classification
   url: https://github.com/kofidesmondML/FakeNewsDetection
 
 - name: Learning JAX
@@ -35,5 +35,5 @@
   description: >-
     Working examples and experiments for differentiable, accelerator-ready
     scientific computing with JAX.
-  tools: JAX · Python · Automatic differentiation
+  tools: JAX, Python, automatic differentiation
   url: https://github.com/kofidesmondML/Learning-Jax

@@ -7,12 +7,13 @@ permalink: /
 <h1>Desmond Kofi Boateng</h1>
 
 <div class="welcome">
-  <img src="{{ '/assets/images/desmond-kofi-boateng.jpg' | relative_url }}" alt="Portrait of Desmond Kofi Boateng" width="960" height="1280">
-
-  <p>Welcome to my website!</p>
+  <picture>
+    <source srcset="{{ '/assets/images/desmond-kofi-boateng.webp' | relative_url }}" type="image/webp">
+    <img src="{{ '/assets/images/desmond-kofi-boateng.jpg' | relative_url }}" alt="Portrait of Desmond Kofi Boateng" width="960" height="1280">
+  </picture>
 
   <p>
-    I'm a PhD student in Computing with a Data Science emphasis at
+    I’m a PhD student in Computing with a Data Science emphasis at
     <a href="https://www.boisestate.edu/">Boise State University</a>, working with
     <a href="https://gradywright.github.io/">Grady B. Wright</a> on kernel and neural-operator methods
     for learning solution operators of partial differential equations. Before Boise State I earned an
@@ -35,11 +36,11 @@ permalink: /
 
 <h2>Explore</h2>
 
-<div class="hub">
-  <a class="tile" href="{{ '/research/' | relative_url }}"><strong>Research</strong><span>Kernel methods, operator learning, PDEs</span></a>
-  <a class="tile" href="{{ '/outputs/' | relative_url }}"><strong>Outputs</strong><span>Posters and talks</span></a>
-  <a class="tile" href="{{ '/projects/' | relative_url }}"><strong>Projects &amp; skills</strong><span>Code on GitHub</span></a>
-  <a class="tile" href="{{ '/notes/' | relative_url }}"><strong>Research notes</strong><span>Working notes</span></a>
-  <a class="tile" href="{{ '/teaching-service/' | relative_url }}"><strong>Teaching &amp; service</strong><span>Teaching, leadership, mentoring</span></a>
-  <a class="tile" href="{{ '/contact/' | relative_url }}"><strong>Get in touch</strong><span>Email and profiles</span></a>
-</div>
+<ul class="explore">
+  <li class="explore-item"><a href="{{ '/research/' | relative_url }}">Research</a><p>Kernel and neural-operator methods for learning solution operators of PDEs, including polyharmonic splines and adaptive kernel expansions.</p></li>
+  <li class="explore-item"><a href="{{ '/outputs/' | relative_url }}">Outputs</a><p>Posters and talks at SIAM Mathematics of Data Science, SIAM Pacific Northwest, CBMS-AMML and AIMS Ghana.</p></li>
+  <li class="explore-item"><a href="{{ '/projects/' | relative_url }}">Projects &amp; skills</a><p>Public code on GitHub, from SVD image compression in Julia to JAX experiments, and the tools I work with.</p></li>
+  <li class="explore-item"><a href="{{ '/notes/' | relative_url }}">Research notes</a><p>Informal notes on concepts, papers and computational experiments.</p></li>
+  <li class="explore-item"><a href="{{ '/teaching-service/' | relative_url }}">Teaching &amp; service</a><p>Teaching assistant work at Boise State, student leadership, MeetMentors, and a machine learning engineering role.</p></li>
+  <li class="explore-item"><a href="{{ '/contact/' | relative_url }}">Get in touch</a><p>Email, and profiles on GitHub, Google Scholar and LinkedIn.</p></li>
+</ul>

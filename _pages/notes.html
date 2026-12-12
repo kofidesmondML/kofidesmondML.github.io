@@ -14,7 +14,7 @@ permalink: /notes/
 {% for note in site.data.notes %}
   <div class="note-item">
     <h3><a href="{{ note.url | relative_url }}">{{ note.title }}</a></h3>
-    <p class="meta">{{ note.date }} · {{ note.status }}</p>
+    <p class="meta">{{ note.date }} ({{ note.status }})</p>
     <p>{{ note.excerpt }}</p>
     <p class="tag-line">{{ note.tags }}</p>
     <p><a href="{{ note.url | relative_url }}">Read note &rarr;</a></p>

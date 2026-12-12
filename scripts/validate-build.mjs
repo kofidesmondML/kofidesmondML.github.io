@@ -40,7 +40,9 @@ for (const file of htmlFiles) {
     [/Accepted poster/i, 'uses stale "Accepted poster" wording'],
     [/Manuscript in preparation/i, 'lists a manuscript in preparation as an output'],
     [/\bupcoming\b/i, 'uses "upcoming" wording that goes stale'],
-    [/passionate|cutting-edge|leverag|innovative|seamless/i, 'contains filler wording']
+    [/passionate|cutting-edge|leverag|innovative|seamless/i, 'contains filler wording'],
+    [/[·•]/, 'uses middot or bullet separators in text'],
+    [/<hr\b/i, 'uses a horizontal rule']
   ]) {
     if (pattern.test(html)) fail(file, reason);
   }
@@ -78,6 +80,9 @@ for (const file of htmlFiles) {
 }
 
 for (const required of [
+  'assets/fonts/plex-mono-400.woff2',
+  'assets/fonts/plex-mono-600.woff2',
+  'assets/fonts/source-serif-4.woff2',
   'assets/files/desmond_boateng_CV.pdf',
   'assets/images/desmond-kofi-boateng.jpg',
   'assets/images/og-card.png',
@@ -93,8 +98,8 @@ if (!fs.existsSync(teachingPage)) fail(destination, 'missing /teaching-service/ 
 const homePage = path.join(destination, 'index.html');
 if (fs.existsSync(homePage)) {
   const home = fs.readFileSync(homePage, 'utf8');
-  const tiles = (home.match(/class="tile"/g) || []).length;
-  if (tiles !== 6) fail(homePage, `expected 6 explore tiles, found ${tiles}`);
+  const sections = (home.match(/class="explore-item"/g) || []).length;
+  if (sections !== 6) fail(homePage, `expected 6 explore entries, found ${sections}`);
   const dated = (home.match(/<time datetime="/g) || []).length;
   if (dated < 5) fail(homePage, `expected at least 5 dated news items, found ${dated}`);
 }

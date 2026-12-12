@@ -20,6 +20,8 @@ authoritative source for education, experience, publications, and dates.
 | Public CV | `assets/files/desmond_boateng_CV.pdf` |
 | Contact and social profiles (top bar links) | `_config.yml` |
 | Colours, light/dark theme | `assets/css/main.css` (custom properties at the top) |
+| Fonts (IBM Plex Mono, Source Serif 4; SIL OFL licences included) | `assets/fonts/` |
+| Social share image (1200×630) | `assets/images/og-card.png` |
 
 Keep active research descriptions high-level until the manuscript or code is
 ready for release. Do not publish private repositories, unpublished technical
