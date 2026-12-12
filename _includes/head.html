@@ -25,14 +25,6 @@
   <meta name="twitter:description" content="{{ page_description | strip_html | strip_newlines | escape }}">
   <meta name="twitter:image" content="{{ social_image }}">
 
-  <script>
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (error) {}
-      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', saved === 'dark' || saved === 'light' ? saved : (dark ? 'dark' : 'light'));
-    })();
-  </script>
   <link rel="preload" href="{{ '/assets/fonts/plex-mono-600.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

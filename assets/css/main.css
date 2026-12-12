@@ -1,8 +1,8 @@
 /* Option B layout, Tidal Atlas palette (light), with a matching dark mode.
    Fonts: IBM Plex Mono (headings, navigation, metadata) and Source Serif 4
    (body), self-hosted under the SIL Open Font License (see assets/fonts/).
-   Theme is set on <html data-theme="light|dark"> by an inline script in head.html.
-   Without JavaScript, the prefers-color-scheme fallback below applies.
+   Light by default; dark when the visitor's device is set to dark mode.
+   Follows the device live, with no script and no manual toggle.
    Colours are named by job; components use only these tokens. */
 
 @font-face {
@@ -27,8 +27,7 @@
   font-display: swap;
 }
 
-:root,
-:root[data-theme="light"] {
+:root {
   --bg: #eef7f5;
   --surface: #ffffff;
   --text: #153134;
@@ -41,21 +40,9 @@
   --selection: #adcac6;
 }
 
-:root[data-theme="dark"] {
-  --bg: #0f2124;
-  --surface: #163033;
-  --text: #e4f1ee;
-  --text-muted: #a3c2be;
-  --bar: #173235;
-  --bar-text: #e4f1ee;
-  --accent: #5cc9c3;
-  --line: #6f9894;
-  --shadow: #0a1719;
-  --selection: #1f4d4f;
-}
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root {
     --bg: #0f2124;
     --surface: #163033;
     --text: #e4f1ee;
@@ -182,35 +169,6 @@ a:hover { text-decoration-thickness: 2px; }
   flex-wrap: wrap;
   column-gap: var(--space-3);
 }
-
-.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  padding: 0;
-  border: 2px solid var(--bar-text);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--bar-text);
-  cursor: pointer;
-  transition: transform var(--fast) var(--ease);
-}
-.theme-toggle:active { transform: scale(0.94); }
-
-/* Sun/moon drawn in CSS: a filled disc; in dark mode a crescent. */
-.theme-icon {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-[data-theme="dark"] .theme-icon {
-  background: transparent;
-  box-shadow: inset -0.3rem -0.15rem 0 0 currentColor;
-}
-
-html:not([data-theme]) .theme-toggle { display: none; }
 
 /* ---------- Page ---------- */
 
@@ -350,5 +308,5 @@ dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
-  .theme-toggle:active, .button-link:active { transform: none; }
+  .button-link:active { transform: none; }
 }

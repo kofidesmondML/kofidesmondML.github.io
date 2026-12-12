@@ -46,7 +46,7 @@ for (const file of htmlFiles) {
   ]) {
     if (pattern.test(html)) fail(file, reason);
   }
-  if (!/<button[^>]*data-theme-toggle/.test(html)) fail(file, 'missing theme toggle button');
+  if (/data-theme-toggle|localStorage/.test(html)) fail(file, 'contains a manual theme toggle; colours must follow the device');
   if (!/<header class="topbar"/.test(html)) fail(file, 'missing top bar');
 
   const h1Count = (html.match(/<h1(?:\s|>)/g) || []).length;
