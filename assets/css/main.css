@@ -1,4 +1,4 @@
-/* Option B layout, cool palette, with a dark mode.
+/* Option B layout, Tidal Atlas palette (light), with a matching dark mode.
    Fonts: IBM Plex Mono (headings, navigation, metadata) and Source Serif 4
    (body), self-hosted under the SIL Open Font License (see assets/fonts/).
    Theme is set on <html data-theme="light|dark"> by an inline script in head.html.
@@ -29,43 +29,43 @@
 
 :root,
 :root[data-theme="light"] {
-  --bg: #f2f5f7;
+  --bg: #eef7f5;
   --surface: #ffffff;
-  --text: #1b2630;
-  --text-muted: #4c5a67;
-  --bar: #dfe7ec;
-  --bar-text: #1b2630;
-  --accent: #0b6b66;
-  --line: #6f8392;
-  --shadow: #c3d0d8;
-  --selection: #c7e3e0;
+  --text: #153134;
+  --text-muted: #496569;
+  --bar: #d9ebe7;
+  --bar-text: #153134;
+  --accent: #00666b;
+  --line: #496569;
+  --shadow: #adcac6;
+  --selection: #adcac6;
 }
 
 :root[data-theme="dark"] {
-  --bg: #111920;
-  --surface: #18222c;
-  --text: #e2e9ef;
-  --text-muted: #a2b1bd;
-  --bar: #1a2631;
-  --bar-text: #e2e9ef;
-  --accent: #5ec4ba;
-  --line: #6b8195;
-  --shadow: #0a1015;
-  --selection: #1f4a47;
+  --bg: #0f2124;
+  --surface: #163033;
+  --text: #e4f1ee;
+  --text-muted: #a3c2be;
+  --bar: #173235;
+  --bar-text: #e4f1ee;
+  --accent: #5cc9c3;
+  --line: #6f9894;
+  --shadow: #0a1719;
+  --selection: #1f4d4f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg: #111920;
-    --surface: #18222c;
-    --text: #e2e9ef;
-    --text-muted: #a2b1bd;
-    --bar: #1a2631;
-    --bar-text: #e2e9ef;
-    --accent: #5ec4ba;
-    --line: #6b8195;
-    --shadow: #0a1015;
-    --selection: #1f4a47;
+    --bg: #0f2124;
+    --surface: #163033;
+    --text: #e4f1ee;
+    --text-muted: #a3c2be;
+    --bar: #173235;
+    --bar-text: #e4f1ee;
+    --accent: #5cc9c3;
+    --line: #6f9894;
+    --shadow: #0a1719;
+    --selection: #1f4d4f;
   }
 }
 
