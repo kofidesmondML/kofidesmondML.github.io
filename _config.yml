@@ -46,6 +46,8 @@ exclude:
   - LICENSE
   - MAINTENANCE.md
   - README.md
+  - UNVIBE.md
+  - CLAUDE.md
   - vendor
 
 defaults:
